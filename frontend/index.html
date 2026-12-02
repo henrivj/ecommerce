@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+		<link rel="stylesheet" href="./css/index.css" />
+		<link rel="stylesheet" href="./css/paginas.css" />
+		<script src="./js/inicio.js" type="module"></script>
+
+		<title>rewind</title>
+	</head>
+	<body>
+		<header>
+			<h1>rewind</h1>
+			<nav></nav>
+		</header>
+
+		<main class="pagina inicio">
+			<section class="destaque">
+				<div class="destaque__texto">
+					<h1><span aria-hidden="true">◄◄</span> rewind</h1>
+					<p>CDs, instrumentos, camisas e tudo que faz barulho bom.</p>
+					<a class="destaque__link" href="./produtos.html">Ver produtos ►</a>
+				</div>
+
+				<div class="vinil" role="img" aria-label="Disco de vinil"></div>
+			</section>
+
+			<section class="promocoes" aria-label="Promoções">
+				<a class="banner" href="./produtos.html">
+					<span class="banner__texto">
+						<small>Cupom</small>
+						<strong>BEMVINDO10</strong>
+						<span>10% de desconto na compra ►</span>
+					</span>
+				</a>
+			</section>
+
+			<section class="faixa">
+				<h2 class="secao" id="titulo-destaques">Mais vistos</h2>
+				<div class="faixa__produtos" id="destaques" role="region" aria-labelledby="titulo-destaques" tabindex="0"></div>
+			</section>
+
+			<section class="faixa">
+				<h2 class="secao" id="titulo-promocoes">Em promoção</h2>
+				<div class="faixa__produtos" id="promocoes" role="region" aria-labelledby="titulo-promocoes" tabindex="0"></div>
+			</section>
+		</main>
+	</body>
+</html>

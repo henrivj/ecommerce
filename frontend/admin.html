@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+		<link rel="stylesheet" href="./css/index.css" />
+		<link rel="stylesheet" href="./css/paginas.css" />
+		<script src="./js/admin.js" type="module"></script>
+
+		<title>rewind - Admin</title>
+	</head>
+	<body>
+		<header>
+			<h1>rewind</h1>
+			<nav></nav>
+		</header>
+
+		<main class="pagina admin">
+			<h1>Administração</h1>
+
+			<div class="barra-admin">
+				<h2 id="titulo"></h2>
+				<form class="busca-admin" id="caixa-busca" role="search">
+					<input type="search" id="busca" placeholder="Consultar por código ou nome" aria-label="Consultar por código ou nome" />
+					<button type="submit">Buscar</button>
+				</form>
+				<button type="button" id="novo">Cadastrar</button>
+			</div>
+
+			<div class="moldura-tabela"><table id="tabela"></table></div>
+
+			<dialog id="janela">
+				<form class="formulario" id="formulario-admin">
+					<h2 id="titulo-janela"></h2>
+					<div id="campos" class="formulario__campos"></div>
+					<div id="extras"></div>
+					<p class="formulario__erro" role="alert"></p>
+					<div class="formulario__acoes">
+						<button type="submit">Salvar</button>
+						<button type="button" id="cancelar">Cancelar</button>
+					</div>
+				</form>
+			</dialog>
+		</main>
+	</body>
+</html>

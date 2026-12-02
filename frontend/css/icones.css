@@ -1,0 +1,18 @@
+i {
+    display: inline-block;
+    aspect-ratio: 1;
+    height: 1em;
+
+    background-color: currentColor;
+}
+
+.icone-adicionar-carrinho {
+    mask: url('../icons/adicionar-ao-carrinho.svg') center / contain no-repeat;
+    -webkit-mask: url('../icons/adicionar-ao-carrinho.svg') center / contain no-repeat;
+}
+
+.icone-busca {
+    mask: url('../icons/buscar.svg') center / contain no-repeat;
+    -webkit-mask: url('../icons/buscar.svg') center / contain no-repeat;
+}
+

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+		<link rel="stylesheet" href="./css/index.css" />
+		<link rel="stylesheet" href="./css/paginas.css" />
+		<script src="./js/carrinho.js" type="module"></script>
+
+		<title>rewind - Carrinho</title>
+	</head>
+	<body>
+		<header>
+			<h1>rewind</h1>
+			<nav></nav>
+		</header>
+
+		<main class="pagina">
+			<h1>Carrinho</h1>
+
+			<div id="itens-carrinho"><p>Carregando...</p></div>
+
+			<section class="resumo-carrinho" id="resumo-carrinho" hidden>
+				<div class="resumo-carrinho__cupom">
+					<input type="text" id="cupom" placeholder="Cupom de desconto" aria-label="Cupom de desconto" />
+					<button type="button" id="aplicar-cupom">Aplicar</button>
+				</div>
+
+				<div class="resumo-carrinho__linha"><span>Subtotal</span><span id="subtotal"></span></div>
+				<div class="resumo-carrinho__linha" id="linha-desconto" hidden><span>Desconto</span><span id="desconto"></span></div>
+				<div class="resumo-carrinho__linha"><strong>Total</strong><strong id="total"></strong></div>
+
+				<button type="button" id="finalizar-pedido">Finalizar pedido</button>
+			</section>
+		</main>
+	</body>
+</html>

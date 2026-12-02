@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+		<link rel="stylesheet" href="./css/index.css" />
+		<link rel="stylesheet" href="./css/paginas.css" />
+		<script src="./js/produtos.js" type="module"></script>
+
+		<title>rewind - Produtos</title>
+	</head>
+	<body>
+		<header>
+			<h1>rewind</h1>
+			<nav></nav>
+		</header>
+
+		<main>
+			<div class="produtos">
+				<form class="filtros">
+					<details class="filtro">
+						<summary>Categoria</summary>
+						<div class="filtro__opcoes" id="opcoes-categoria"></div>
+					</details>
+
+					<details class="filtro">
+						<summary>Gênero</summary>
+						<div class="filtro__opcoes" id="opcoes-genero"></div>
+					</details>
+
+					<div class="filtro filtro--preco">
+						<h2 class="filtro__titulo">Preço</h2>
+
+						<div class="filtro__preco">
+							<div class="filtro__valores">
+								<span id="preco-minimo">R$ 0,00</span>
+								<span id="preco-maximo">R$ 500,00</span>
+							</div>
+
+							<div class="filtro__intervalo">
+								<div class="filtro__trilho"></div>
+
+								<input type="range" name="preco-min" min="0" max="500" value="0" step="0.01" aria-label="Preço mínimo" />
+
+								<input type="range" name="preco-max" min="0" max="500" value="500" step="0.01" aria-label="Preço máximo" />
+							</div>
+						</div>
+					</div>
+
+					<button class="filtros__aplicar" type="submit">Aplicar filtros</button>
+
+					<button class="filtros__limpar" type="reset">Limpar filtros</button>
+				</form>
+
+				<section class="catalogo">
+					<header class="catalogo__cabecalho">
+						<h1>Produtos</h1>
+
+						<div>
+							<div class="catalogo__busca">
+								<i class="icone-busca"></i>
+								<input type="search" id="busca" placeholder="Buscar produtos" />
+							</div>
+
+							<select name="ordenar" id="ordenar">
+								<option value="default">Ordenar</option>
+								<option value="menor">Menor preço</option>
+								<option value="maior">Maior preço</option>
+							</select>
+						</div>
+					</header>
+
+					<div class="produtos__grade"></div>
+				</section>
+			</div>
+		</main>
+	</body>
+</html>

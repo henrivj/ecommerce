@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+		<link rel="stylesheet" href="./css/index.css" />
+		<link rel="stylesheet" href="./css/paginas.css" />
+
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+		<script src="./js/vendas.js" type="module"></script>
+
+		<title>rewind - Movimentação de Vendas</title>
+	</head>
+	<body>
+		<header>
+			<h1>rewind</h1>
+			<nav></nav>
+		</header>
+
+		<main class="pagina pagina--larga vendas">
+			<h1>Movimentação de Vendas</h1>
+
+			<section class="indicadores" id="indicadores"></section>
+
+			<section class="graficos">
+				<article class="grafico">
+					<h2>Vendas por categoria</h2>
+					<p class="grafico__nota">Valor dos itens vendidos (R$), sem cancelados e sem descontos de cupom.</p>
+					<div class="grafico__caixa"><canvas id="grafico-categoria" aria-label="Gráfico de barras: vendas por categoria" role="img"></canvas></div>
+				</article>
+
+				<article class="grafico">
+					<h2>Faturamento por mês</h2>
+					<p class="grafico__nota">Total dos pedidos (R$) por mês, sem cancelados.</p>
+					<div class="grafico__caixa"><canvas id="grafico-mes" aria-label="Gráfico de linha: faturamento por mês" role="img"></canvas></div>
+				</article>
+			</section>
+
+			<section>
+				<div class="barra-admin">
+					<h2>Pedidos</h2>
+					<label class="campo-em-linha">Filtrar por status
+						<select id="filtro-situacao">
+							<option value="">Todos</option>
+							<option>PENDENTE</option>
+							<option>PAGO</option>
+							<option>ENVIADO</option>
+							<option>ENTREGUE</option>
+							<option>CANCELADO</option>
+						</select>
+					</label>
+				</div>
+
+				<div class="moldura-tabela"><table id="pedidos"></table></div>
+			</section>
+
+			<section>
+				<h2>Saldo de estoque</h2>
+				<div class="moldura-tabela">
+					<table>
+						<thead><tr><th>Produto</th><th>Categoria</th><th>Quantidade</th></tr></thead>
+						<tbody id="estoque"></tbody>
+					</table>
+				</div>
+			</section>
+
+			<dialog id="janela">
+				<form class="formulario" id="formulario-entrega">
+					<h2 id="titulo-janela"></h2>
+					<label>Previsão de entrega <input type="date" name="previsao_entrega" /></label>
+					<label>Código de rastreio <input type="text" name="codigo_rastreio" maxlength="50" /></label>
+					<p class="formulario__erro" role="alert"></p>
+					<div class="formulario__acoes">
+						<button type="submit">Salvar</button>
+						<button type="button" id="cancelar">Cancelar</button>
+					</div>
+				</form>
+			</dialog>
+		</main>
+	</body>
+</html>

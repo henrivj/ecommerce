@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+		<link rel="stylesheet" href="./css/index.css" />
+		<link rel="stylesheet" href="./css/paginas.css" />
+		<script src="./js/login.js" type="module"></script>
+
+		<title>rewind - Entrar</title>
+	</head>
+	<body>
+		<header>
+			<h1>rewind</h1>
+			<nav></nav>
+		</header>
+
+		<main class="pagina pagina--estreita">
+			<form class="formulario" id="formulario-login">
+				<h1>Entrar</h1>
+				<label>E-mail <input type="email" name="email" required autocomplete="email" /></label>
+				<label>Senha <input type="password" name="senha" required autocomplete="current-password" /></label>
+				<p class="formulario__erro" role="alert"></p>
+				<button type="submit">Entrar</button>
+				<p>Ainda não tem conta? <a href="./cadastro.html"><u>Cadastre-se</u></a></p>
+			</form>
+		</main>
+	</body>
+</html>
