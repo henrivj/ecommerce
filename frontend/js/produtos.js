@@ -19,6 +19,8 @@ const botaoAplicar = filtros.querySelector(".filtros__aplicar")
 
 let produtos = []
 
+filtros.querySelectorAll("details").forEach((campo) => (campo.open = true))
+
 async function obterProdutos() {
 	grade.innerHTML = "<p>Carregando produtos...</p>"
 
@@ -31,7 +33,12 @@ async function obterProdutos() {
 
 		const predefinicao = new URLSearchParams(location.search).get("categoria")
 		if (predefinicao) {
-			filtros.querySelectorAll('[name="categoria"]').forEach((campoEntrada) => (campoEntrada.checked = campoEntrada.value === predefinicao))
+			filtros
+				.querySelectorAll('[name="categoria"]')
+				.forEach(
+					(campoEntrada) =>
+						(campoEntrada.checked = campoEntrada.value === predefinicao)
+				)
 		}
 		atualizarFaixaPreco()
 		renderizarProdutos()
@@ -49,11 +56,17 @@ const caixaMarcacao = (nome, valor) => `
 `
 
 function criarFiltros() {
-	const categorias = [...new Set(produtos.map((produto) => produto.categoria))].filter(Boolean)
+	const categorias = [
+		...new Set(produtos.map((produto) => produto.categoria))
+	].filter(Boolean)
 	const generos = [...new Set(produtos.flatMap((produto) => produto.generos))]
 
-	opcoesCategoria.innerHTML = categorias.map((categoria) => caixaMarcacao("categoria", categoria)).join("")
-	opcoesGenero.innerHTML = generos.map((genero) => caixaMarcacao("genero", genero)).join("")
+	opcoesCategoria.innerHTML = categorias
+		.map((categoria) => caixaMarcacao("categoria", categoria))
+		.join("")
+	opcoesGenero.innerHTML = generos
+		.map((genero) => caixaMarcacao("genero", genero))
+		.join("")
 }
 
 function atualizarFaixaPreco() {
@@ -77,20 +90,34 @@ function atualizarFaixaPreco() {
 }
 
 function renderizarProdutos() {
-	const categorias = [...filtros.querySelectorAll('[name="categoria"]:checked')].map((campoEntrada) => campoEntrada.value)
-	const generos = [...filtros.querySelectorAll('[name="genero"]:checked')].map((campoEntrada) => campoEntrada.value)
+	const categorias = [
+		...filtros.querySelectorAll('[name="categoria"]:checked')
+	].map((campoEntrada) => campoEntrada.value)
+	const generos = [...filtros.querySelectorAll('[name="genero"]:checked')].map(
+		(campoEntrada) => campoEntrada.value
+	)
 
 	const minimo = Number(precoMinimo.value)
 	const maximo = Number(precoMaximo.value)
 	const termo = busca.value.toLowerCase()
 
 	const produtosFiltrados = produtos.filter((produto) => {
-		const correspondeCategoria = !categorias.length || categorias.includes(produto.categoria)
-		const correspondeGenero = !generos.length || produto.generos.some((genero) => generos.includes(genero))
+		const correspondeCategoria =
+			!categorias.length || categorias.includes(produto.categoria)
+		const correspondeGenero =
+			!generos.length ||
+			produto.generos.some((genero) => generos.includes(genero))
 		const correspondePreco = produto.preco >= minimo && produto.preco <= maximo
-		const correspondeBusca = `${produto.nome} ${produto.descricao}`.toLowerCase().includes(termo)
+		const correspondeBusca = `${produto.nome} ${produto.descricao}`
+			.toLowerCase()
+			.includes(termo)
 
-		return correspondeCategoria && correspondeGenero && correspondePreco && correspondeBusca
+		return (
+			correspondeCategoria &&
+			correspondeGenero &&
+			correspondePreco &&
+			correspondeBusca
+		)
 	})
 
 	if (ordenacao.value === "menor") {
@@ -138,11 +165,22 @@ busca.addEventListener("input", renderizarProdutos)
 ordenacao.addEventListener("change", renderizarProdutos)
 
 for (const [campo, limite, rotulo, ultrapassa] of [
-	[precoMinimo, precoMaximo, rotuloPrecoMinimo, (valor, maximo) => valor > maximo],
-	[precoMaximo, precoMinimo, rotuloPrecoMaximo, (valor, minimo) => valor < minimo]
+	[
+		precoMinimo,
+		precoMaximo,
+		rotuloPrecoMinimo,
+		(valor, maximo) => valor > maximo
+	],
+	[
+		precoMaximo,
+		precoMinimo,
+		rotuloPrecoMaximo,
+		(valor, minimo) => valor < minimo
+	]
 ]) {
 	campo.addEventListener("input", () => {
-		if (ultrapassa(Number(campo.value), Number(limite.value))) campo.value = limite.value
+		if (ultrapassa(Number(campo.value), Number(limite.value)))
+			campo.value = limite.value
 		rotulo.textContent = formatarPreco(Number(campo.value))
 		renderizarProdutos()
 	})
