@@ -28,8 +28,11 @@ function temCifra(valor) {
 
 function chave(finalidade) {
 	const segredo = process.env.CHAVE_DADOS_PESSOAIS || ""
-	if (!segredo) {
-		throw new Error("CHAVE_DADOS_PESSOAIS não existe")
+
+	if (!/^[0-9a-f]{64}$/i.test(segredo)) {
+		throw new Error(
+			"CHAVE_DADOS_PESSOAIS precisa ter 64 caracteres hexadecimais"
+		)
 	}
 	return hkdfSync("sha256", Buffer.from(segredo, "hex"), "", finalidade, 32)
 }
